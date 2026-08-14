@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*.local
+
+server/server
+server/*.exe
+server/uploads/
+
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/npm-debug.log*

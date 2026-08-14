@@ -1,0 +1,51 @@
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: server
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+    environment:
+      REDIS_URL: redis:6379
+      PORT: :8080
+      TTL: 5
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - backend
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080/api
+    container_name: web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - backend
+
+  redis:
+    image: redis:8-alpine
+    container_name: redis
+    command: redis-server --notify-keyspace-events Ex
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - backend
+
+networks:
+  backend:
+
+volumes:
+  redis_data:
+  uploads_data:
