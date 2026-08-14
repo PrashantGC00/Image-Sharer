@@ -10,7 +10,7 @@ export interface TrackedImage {
   uploadedAt: number;
 }
 
-const STORAGE_KEY = "share_images.tracked";
+const STORAGE_KEY = "image_sharer.tracked";
 
 function load(): TrackedImage[] {
   if (typeof window === "undefined") return [];

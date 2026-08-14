@@ -1,4 +1,4 @@
-# share_images
+# Image Sharer
 
 Upload an image, get a link. It's automatically deleted after 30 minutes.
 

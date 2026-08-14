@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "share_images",
+  title: "Image Sharer",
   description: "Ephemeral image sharing — every link expires in 30 minutes.",
 };
 
